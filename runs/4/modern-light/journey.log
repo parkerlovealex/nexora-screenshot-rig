@@ -1,0 +1,36 @@
+[17:55:15] === SECTION START: setup ===
+[17:55:15] Configuration: modern-light API=34 display=1080x2400@420 theme=light font_scale=1.0 locale=en-US
+[17:55:15] Emulator SDK: 34
+[17:55:15] Installing APK without -g (runtime permissions not pre-granted)
+Performing Streamed Install
+Success
+Success
+[17:55:20] Applying display override 1080x2400 density 420
+Night mode: no
+[17:55:21] Applying locale en-US with cmd locale
+Unknown command: set-device-locale
+[17:55:21] WARN: cmd locale set-device-locale en-US was rejected
+[17:55:23] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1993
+WaitTime: 2025
+Complete
+[17:55:25] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 3.4 MB/s (4156 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.1 MB/s (4156 bytes in 0.042s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.1 MB/s (4156 bytes in 0.042s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 2.3 MB/s (4156 bytes in 0.002s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 4.7 MB/s (4156 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.1 MB/s (4156 bytes in 0.041s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 3.8 MB/s (4156 bytes in 0.001s)
+[17:55:50] TIMEOUT waiting for text 'Create profile'
+[17:55:50] Screenshot 1: timeout-text 'Create profile' -> screenshots/001-timeout-text-create-profile.png
+[17:55:50] UI dump saved: ui-dumps/timeout-text-create-profile.xml
+[17:55:50] === SECTION FAIL: setup (rc=1; capturing diagnostics and continuing) ===
+[17:55:50] Screenshot 2: failure-setup -> screenshots/002-failure-setup.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 2.7 MB/s (4156 bytes in 0.001s)
+[17:55:52] UI dump saved: ui-dumps/failure-setup.xml
+[17:55:52] Setup failed; journey stopped after diagnostics capture.
