@@ -49,6 +49,11 @@ def normalize(value: str | None) -> str:
     return " ".join(value.replace("\u00a0", " ").split())
 
 
+def fold(value: str) -> str:
+    """Case-fold for Material dialog labels rendered with textAllCaps."""
+    return value.casefold()
+
+
 def parse_bounds(node: ET.Element) -> Bounds | None:
     match = BOUNDS_RE.fullmatch(node.attrib.get("bounds", ""))
     if not match:
@@ -120,32 +125,56 @@ def tap_bounds(
     return own
 
 
-def matches(node: ET.Element, by: str, value: str) -> bool:
+def match_rank(node: ET.Element, by: str, value: str) -> int | None:
+    """Return 0 for an exact-case match, 1 for case-insensitive, else None.
+
+    Android Material/AppCompat dialogs can expose button text in uppercase
+    (for example, source label ``Discard`` appears as ``DISCARD`` in the
+    UIAutomator dump). Text and content-description selectors therefore
+    match case-insensitively, but exact-case candidates always rank first.
+    Resource IDs remain exact because they are programmatic identifiers.
+    """
     wanted = normalize(value)
-    if by == "text":
-        return normalize(node.attrib.get("text")) == wanted
-    if by == "text-contains":
-        return wanted in normalize(node.attrib.get("text"))
-    if by == "desc":
-        return normalize(node.attrib.get("content-desc")) == wanted
-    if by == "desc-contains":
-        return wanted in normalize(node.attrib.get("content-desc"))
-    if by == "id":
+    if by in ("text", "text-contains"):
+        actual = normalize(node.attrib.get("text"))
+    elif by in ("desc", "desc-contains"):
+        actual = normalize(node.attrib.get("content-desc"))
+    elif by == "id":
         resource_id = node.attrib.get("resource-id", "")
-        return resource_id == value or resource_id.endswith(f":id/{value}")
-    raise ValueError(f"unknown selector type: {by}")
+        return 0 if resource_id == value or resource_id.endswith(f":id/{value}") else None
+    else:
+        raise ValueError(f"unknown selector type: {by}")
+
+    if by in ("text", "desc"):
+        if actual == wanted:
+            return 0
+        if fold(actual) == fold(wanted):
+            return 1
+        return None
+
+    if wanted in actual:
+        return 0
+    if fold(wanted) in fold(actual):
+        return 1
+    return None
+
+
+def matches(node: ET.Element, by: str, value: str) -> bool:
+    return match_rank(node, by, value) is not None
 
 
 def find_nodes(
     nodes: list[ET.Element], by: str, value: str
 ) -> list[ET.Element]:
-    return [
-        node
-        for node in nodes
-        if is_visible(node)
-        and parse_bounds(node) is not None
-        and matches(node, by, value)
-    ]
+    ranked: list[tuple[int, int, ET.Element]] = []
+    for index, node in enumerate(nodes):
+        if not is_visible(node) or parse_bounds(node) is None:
+            continue
+        rank = match_rank(node, by, value)
+        if rank is not None:
+            ranked.append((rank, index, node))
+    ranked.sort(key=lambda item: (item[0], item[1]))
+    return [node for _, _, node in ranked]
 
 
 def field_after_label(
@@ -154,6 +183,13 @@ def field_after_label(
     labels = find_nodes(nodes, "text", label)
     if not labels:
         return None
+    # Preserve exact-case preference for labels too: if an exact label and a
+    # differently-cased label both exist, only the exact one is considered.
+    exact_labels = [
+        node for node in labels if normalize(node.attrib.get("text")) == normalize(label)
+    ]
+    if exact_labels:
+        labels = exact_labels
 
     fields = [
         node
@@ -197,18 +233,27 @@ def main() -> int:
     parser.add_argument("--value", help="Selector value")
     parser.add_argument(
         "--field-after-label",
-        help="Find the EditText below this exact visible label",
+        help="Find the EditText below this visible label (exact case preferred)",
     )
     parser.add_argument(
         "--index",
         type=int,
         default=0,
-        help="Zero-based match index in document order",
+        help="Zero-based match index after exact-case preference, then document order",
     )
     parser.add_argument(
         "--print-text",
         action="store_true",
         help="Print the matched node's text instead of its centre point",
+    )
+    parser.add_argument(
+        "--print-enabled",
+        action="store_true",
+        help="Print the matched node's enabled state instead of its centre point",
+    )
+    parser.add_argument(
+        "--print-attr",
+        help="Print this XML attribute from the matched node instead of its centre point",
     )
     args = parser.parse_args()
 
@@ -232,6 +277,12 @@ def main() -> int:
     node = selected[args.index]
     if args.print_text:
         print(normalize(node.attrib.get("text")))
+        return 0
+    if args.print_enabled:
+        print(node.attrib.get("enabled", "true").lower())
+        return 0
+    if args.print_attr:
+        print(node.attrib.get(args.print_attr, ""))
         return 0
 
     bounds = tap_bounds(node, parents, root_area(nodes))
