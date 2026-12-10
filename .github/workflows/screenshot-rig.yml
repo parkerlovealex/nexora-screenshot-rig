@@ -1,0 +1,237 @@
+name: NEXORA screenshot rig
+
+on:
+  workflow_dispatch:
+    inputs:
+      configs:
+        description: Emulator configuration subset to run
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - modern
+          - layout
+          - rtl
+          - modern-dark
+          - modern-light
+          - small-screen
+          - big-font
+          - rtl-arabic
+      apk_url:
+        description: Optional APK URL override (blank uses app/nexora.apk from this repo)
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexora-screenshot-rig-${{ inputs.configs }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-matrix:
+    name: Prepare emulator matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Select configurations
+        id: matrix
+        shell: bash
+        env:
+          CONFIGS: ${{ inputs.configs }}
+        run: |
+          set -euo pipefail
+
+          modern_dark='{"name":"modern-dark","api_level":34,"profile":"pixel_7","width":1080,"height":2400,"density":420,"theme":"dark","font_scale":"1.0","locale":"en-US"}'
+          modern_light='{"name":"modern-light","api_level":34,"profile":"pixel_7","width":1080,"height":2400,"density":420,"theme":"light","font_scale":"1.0","locale":"en-US"}'
+          small_screen='{"name":"small-screen","api_level":33,"profile":"pixel_7","width":720,"height":1280,"density":360,"theme":"dark","font_scale":"1.0","locale":"en-US"}'
+          big_font='{"name":"big-font","api_level":34,"profile":"pixel_7","width":1080,"height":2400,"density":420,"theme":"dark","font_scale":"2.0","locale":"en-US"}'
+          rtl_arabic='{"name":"rtl-arabic","api_level":33,"profile":"pixel_7","width":1080,"height":2400,"density":420,"theme":"dark","font_scale":"1.0","locale":"ar-EG"}'
+
+          case "$CONFIGS" in
+            all) selected="$modern_dark,$modern_light,$small_screen,$big_font,$rtl_arabic" ;;
+            modern) selected="$modern_dark,$modern_light" ;;
+            layout) selected="$small_screen,$big_font" ;;
+            rtl) selected="$rtl_arabic" ;;
+            modern-dark) selected="$modern_dark" ;;
+            modern-light) selected="$modern_light" ;;
+            small-screen) selected="$small_screen" ;;
+            big-font) selected="$big_font" ;;
+            rtl-arabic) selected="$rtl_arabic" ;;
+            *)
+              echo "::error::Unknown config subset: $CONFIGS"
+              exit 1
+              ;;
+          esac
+
+          echo "matrix={\"include\":[$selected]}" >> "$GITHUB_OUTPUT"
+          echo "Selected configs: $CONFIGS"
+
+  screenshot-rig:
+    name: ${{ matrix.name }} (API ${{ matrix.api_level }})
+    needs: prepare-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare-matrix.outputs.matrix) }}
+
+    steps:
+      - name: Check out rig
+        uses: actions/checkout@v4
+
+      - name: Resolve and validate APK
+        id: apk
+        shell: bash
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          set -euo pipefail
+
+          if [[ -n "$APK_URL" ]]; then
+            apk_path="$RUNNER_TEMP/nexora-override.apk"
+            echo "Downloading APK override from the supplied URL."
+            curl --fail --location --retry 3 --retry-delay 2 \
+              --output "$apk_path" "$APK_URL"
+          else
+            apk_path="$GITHUB_WORKSPACE/app/nexora.apk"
+            echo "Using committed APK: app/nexora.apk"
+          fi
+
+          if [[ ! -s "$apk_path" ]]; then
+            echo "::error::APK not found or empty: $apk_path"
+            echo "Upload NEXORA-alpha30-profilesfix.apk as app/nexora.apk, or dispatch with apk_url."
+            exit 1
+          fi
+
+          # An APK is a ZIP archive. This catches an HTML error page or a
+          # truncated upload before an emulator is started.
+          if ! unzip -tq "$apk_path" >/dev/null; then
+            echo "::error::APK is not a valid ZIP/APK archive: $apk_path"
+            exit 1
+          fi
+
+          size_bytes="$(stat -c '%s' "$apk_path")"
+          sha256="$(sha256sum "$apk_path" | awk '{print $1}')"
+          echo "APK size: $size_bytes bytes"
+          echo "APK SHA-256: $sha256"
+          echo "path=$apk_path" >> "$GITHUB_OUTPUT"
+
+      - name: Enable KVM group permissions
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run scripted ADB journey on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api_level }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          cores: 2
+          ram-size: 4096M
+          heap-size: 512M
+          avd-name: nexora-${{ matrix.name }}
+          force-avd-creation: false
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -no-snapshot-save -noaudio -no-boot-anim -camera-back none -gpu swiftshader_indirect
+          disable-animations: true
+          disable-spellchecker: true
+          script: >-
+            CONFIG_NAME='${{ matrix.name }}'
+            API_LEVEL='${{ matrix.api_level }}'
+            DISPLAY_WIDTH='${{ matrix.width }}'
+            DISPLAY_HEIGHT='${{ matrix.height }}'
+            DISPLAY_DENSITY='${{ matrix.density }}'
+            THEME='${{ matrix.theme }}'
+            FONT_SCALE='${{ matrix.font_scale }}'
+            APP_LOCALE='${{ matrix.locale }}'
+            APK_PATH='${{ steps.apk.outputs.path }}'
+            OUTPUT_DIR='${{ github.workspace }}/artifacts/${{ matrix.name }}'
+            bash scripts/journey.sh
+
+      - name: Add journey summary to run page
+        if: always()
+        shell: bash
+        run: |
+          summary="artifacts/${{ matrix.name }}/summary.md"
+          if [[ -f "$summary" ]]; then
+            cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No journey summary was produced for ${{ matrix.name }}." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-rig-${{ matrix.name }}-${{ github.run_number }}
+          path: artifacts/${{ matrix.name }}
+          if-no-files-found: warn
+          retention-days: 14
+
+      # Also commit the results to the rig-results branch so they can be
+      # fetched with plain git (artifact download needs auth; this repo is
+      # public and the journey data is synthetic). Matrix jobs race on the
+      # same branch, so push with a fetch/rebase retry loop.
+      - name: Publish results to rig-results branch
+        if: always()
+        shell: bash
+        env:
+          CONFIG_NAME: ${{ matrix.name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! -d "artifacts/$CONFIG_NAME" ]]; then
+            echo "No artifacts directory for $CONFIG_NAME; nothing to publish."
+            exit 0
+          fi
+
+          git config user.name "nexora-screenshot-rig"
+          git config user.email "rig@localhost"
+
+          # Preserve this job's artifacts outside the worktree; switching
+          # branches would otherwise carry or clobber them unpredictably.
+          stash="$RUNNER_TEMP/rig-results-$CONFIG_NAME"
+          rm -rf "$stash"
+          cp -r "artifacts/$CONFIG_NAME" "$stash"
+          rm -rf artifacts
+
+          if git ls-remote --exit-code --heads origin rig-results >/dev/null 2>&1; then
+            git fetch origin rig-results
+            git checkout -B rig-results origin/rig-results
+          else
+            git checkout -B rig-results
+          fi
+
+          dest="runs/$RUN_NUMBER/$CONFIG_NAME"
+          mkdir -p "$dest"
+          cp -r "$stash"/. "$dest"/
+          git add "$dest"
+          if git diff --cached --quiet; then
+            echo "No result changes to publish."
+            exit 0
+          fi
+          git commit -m "Rig run $RUN_NUMBER: $CONFIG_NAME screenshots"
+
+          for attempt in 1 2 3 4 5; do
+            if git push origin rig-results; then
+              echo "Published $dest to rig-results."
+              exit 0
+            fi
+            echo "Push attempt $attempt rejected; rebasing on latest rig-results."
+            git fetch origin rig-results
+            git rebase origin/rig-results
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not publish results to rig-results after 5 attempts."
+          exit 1
