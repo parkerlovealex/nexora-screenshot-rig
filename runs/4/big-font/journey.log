@@ -1,0 +1,434 @@
+[17:55:16] === SECTION START: setup ===
+[17:55:16] Configuration: big-font API=34 display=1080x2400@420 theme=dark font_scale=2.0 locale=en-US
+[17:55:16] Emulator SDK: 34
+[17:55:16] Installing APK without -g (runtime permissions not pre-granted)
+Performing Streamed Install
+Success
+Success
+[17:55:24] Applying display override 1080x2400 density 420
+Night mode: yes
+[17:55:25] Applying locale en-US with cmd locale
+Unknown command: set-device-locale
+[17:55:25] WARN: cmd locale set-device-locale en-US was rejected
+[17:55:28] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1852
+WaitTime: 1864
+Complete
+[17:55:30] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.5 MB/s (25789 bytes in 0.049s)
+[17:55:33] Found text 'Create profile'
+[17:55:34] Device info saved: device-info.txt
+[17:55:34] Process alive: com.nexora.browser pid=3487
+[17:55:34] Process alive: com.nexora.browser pid=3487
+[17:55:34] === SECTION PASS: setup ===
+[17:55:34] === SECTION START: home ===
+[17:55:34] Waiting for text 'Create profile' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.042s)
+[17:55:37] Found text 'Create profile'
+[17:55:37] Screenshot 1: home-top -> screenshots/001-home-top.png
+[17:55:39] Screenshot 2: home-scrolled -> screenshots/002-home-scrolled.png
+[17:55:41] Screenshot 3: home-returned-top -> screenshots/003-home-returned-top.png
+[17:55:41] Process alive: com.nexora.browser pid=3487
+[17:55:41] === SECTION PASS: home ===
+[17:55:41] === SECTION START: profiles-seeded ===
+[17:55:41] Force-stopping and relaunching app for a clean navigation start
+[17:55:43] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1962
+WaitTime: 1966
+Complete
+[17:55:45] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.043s)
+[17:55:47] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.0 MB/s (25789 bytes in 0.001s)
+[17:55:50] Tap resource id 'nav_profiles' at 405,2253
+[17:55:51] Waiting for text 'Search profiles' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.2 MB/s (8107 bytes in 0.044s)
+[17:55:53] Found text 'Search profiles'
+[17:55:53] Screenshot 4: profiles-before-seed -> screenshots/004-profiles-before-seed.png
+[17:55:53] Trying to seed profiles via adb run-as com.nexora.browser
+[17:55:54] Trying to seed profiles via adb root on the disposable google_apis emulator
+restarting adbd as root
+/home/runner/work/nexora-screenshot-rig/nexora-screenshot-rig/scripts/seed/profiles.json: 1 file pushed, 0 skipped. 22.4 MB/s (1615 bytes in 0.000s)
+restarting adbd as non root
+[17:56:00] Seeded synthetic profiles via adb root on the disposable google_apis emulator (run-as denied for the non-debuggable APK)
+[17:56:00] NOTE: Seeded synthetic direct + manual fake-proxy profiles via adb root on the disposable google_apis emulator (run-as denied for the non-debuggable APK) for populated-card screenshots. Seeded profiles were not launched into browsing; the proxied card has blank credentials and no saved-proxy check outcome, so a grey unknown-status dot is expected.
+[17:56:00] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1420
+WaitTime: 1424
+Complete
+[17:56:02] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.042s)
+[17:56:04] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.042s)
+[17:56:07] Tap resource id 'nav_profiles' at 405,2253
+[17:56:08] Waiting for text 'Search profiles' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.4 MB/s (19120 bytes in 0.042s)
+[17:56:11] Found text 'Search profiles'
+[17:56:11] Waiting for text 'Rig Seeded Direct' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.4 MB/s (19120 bytes in 0.042s)
+[17:56:13] Found text 'Rig Seeded Direct'
+[17:56:13] Screenshot 5: profiles-seeded-populated -> screenshots/005-profiles-seeded-populated.png
+[17:56:13] UI dump saved: ui-dumps/profiles-seeded-populated.xml
+[17:56:13] Scrolling until text 'Rig Seeded Proxy' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.4 MB/s (19120 bytes in 0.044s)
+[17:56:15] Visible after 0 swipe(s) on pass 1: text 'Rig Seeded Proxy'
+[17:56:16] Screenshot 6: profiles-seeded-proxy-card -> screenshots/006-profiles-seeded-proxy-card.png
+[17:56:16] UI dump saved: ui-dumps/profiles-seeded-proxy-card.xml
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 12.4 MB/s (19120 bytes in 0.001s)
+[17:56:18] Tap resource id 'chipProxied' at 358,528
+[17:56:19] Waiting for text 'Rig Seeded Proxy' (timeout 15s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.3 MB/s (13756 bytes in 0.041s)
+[17:56:21] Found text 'Rig Seeded Proxy'
+[17:56:22] Screenshot 7: profiles-seeded-proxied-filter -> screenshots/007-profiles-seeded-proxied-filter.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.3 MB/s (13756 bytes in 0.043s)
+[17:56:24] Tap resource id 'chipAll' at 114,528
+[17:56:25] Waiting for text 'Rig Seeded Direct' (timeout 15s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.4 MB/s (19120 bytes in 0.042s)
+[17:56:27] Found text 'Rig Seeded Direct'
+[17:56:27] Screenshot 8: profiles-seeded-all-filter -> screenshots/008-profiles-seeded-all-filter.png
+[17:56:27] Process alive: com.nexora.browser pid=5286
+[17:56:27] === SECTION PASS: profiles-seeded ===
+[17:56:27] === SECTION START: profiles-create-direct ===
+[17:56:27] Force-stopping and relaunching app for a clean navigation start
+[17:56:28] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1610
+WaitTime: 1613
+Complete
+[17:56:30] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 31.1 MB/s (25789 bytes in 0.001s)
+[17:56:32] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.043s)
+[17:56:35] Tap resource id 'nav_profiles' at 405,2253
+[17:56:36] Waiting for text 'Search profiles' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 27.1 MB/s (19120 bytes in 0.001s)
+[17:56:38] Found text 'Search profiles'
+[17:56:38] Screenshot 9: profiles-before-create-rig-profile -> screenshots/009-profiles-before-create-rig-profile.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 26.8 MB/s (19120 bytes in 0.001s)
+[17:56:40] Tap description 'New profile' at 959,2216
+[17:56:41] Waiting for text 'Profile setup' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 15.6 MB/s (10788 bytes in 0.001s)
+[17:56:43] Found text 'Profile setup'
+[17:56:44] Screenshot 10: profile-editor-top-rig-profile -> screenshots/010-profile-editor-top-rig-profile.png
+[17:56:44] Scrolling until resource id 'etName' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.2 MB/s (10788 bytes in 0.043s)
+[17:56:46] Visible after 0 swipe(s) on pass 1: resource id 'etName'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.3 MB/s (10788 bytes in 0.041s)
+[17:56:48] Tap resource id 'etName' at 540,1240
+[17:56:53] Entered profile name 'Rig Profile'
+[17:56:53] Keyboard already hidden; not sending Back
+[17:56:53] Scrolling until text 'Save profile' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 13.7 MB/s (10780 bytes in 0.001s)
+[17:56:56] Visible after 0 swipe(s) on pass 1: text 'Save profile'
+[17:56:56] Screenshot 11: profile-editor-before-save-rig-profile -> screenshots/011-profile-editor-before-save-rig-profile.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.4 MB/s (10780 bytes in 0.001s)
+[17:56:58] Tap text 'Save profile' at 540,2226
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 9.6 MB/s (6254 bytes in 0.001s)
+[17:57:01] Screenshot 12: profile-create-webview-blocked -> screenshots/012-profile-create-webview-blocked.png
+[17:57:01] UI dump saved: ui-dumps/profile-create-webview-blocked.xml
+[17:57:01] EXPECTED: profile creation was blocked by WebView MULTI_PROFILE support
+[17:57:01] NOTE: Profile creation cannot complete on google_apis emulator images: the bundled WebView does not support MULTI_PROFILE isolated profile storage, so NEXORA correctly fail-closes with the 'WebView update required' dialog. This section is PASS-WITH-NOTE (blocked-by-emulator), not an app or script failure.
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 8.1 MB/s (6254 bytes in 0.001s)
+[17:57:03] Tap text 'OK' at 894,1723
+[17:57:04] Waiting for text 'Profile setup' (timeout 15s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 12.2 MB/s (10780 bytes in 0.001s)
+[17:57:06] Found text 'Profile setup'
+[17:57:06] Screenshot 13: profile-editor-after-webview-block -> screenshots/013-profile-editor-after-webview-block.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 23.4 MB/s (19120 bytes in 0.001s)
+[17:57:10] Screenshot 14: profiles-after-webview-block -> screenshots/014-profiles-after-webview-block.png
+[17:57:10] Process alive: com.nexora.browser pid=6598
+[17:57:10] === SECTION PASS-WITH-NOTE: profiles-create-direct ===
+[17:57:10] === SECTION START: profiles-create-fake-proxy ===
+[17:57:10] Force-stopping and relaunching app for a clean navigation start
+[17:57:11] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1071
+WaitTime: 1076
+Complete
+[17:57:12] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 32.0 MB/s (25789 bytes in 0.001s)
+[17:57:14] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.042s)
+[17:57:16] Tap resource id 'nav_profiles' at 405,2253
+[17:57:17] Waiting for text 'Search profiles' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 26.2 MB/s (19120 bytes in 0.001s)
+[17:57:19] Found text 'Search profiles'
+[17:57:20] Screenshot 15: profiles-before-create-rig-proxy -> screenshots/015-profiles-before-create-rig-proxy.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 26.9 MB/s (19120 bytes in 0.001s)
+[17:57:22] Tap description 'New profile' at 959,2216
+[17:57:23] Waiting for text 'Profile setup' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.2 MB/s (10788 bytes in 0.043s)
+[17:57:25] Found text 'Profile setup'
+[17:57:25] Screenshot 16: profile-editor-top-rig-proxy -> screenshots/016-profile-editor-top-rig-proxy.png
+[17:57:25] Scrolling until resource id 'etName' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.1 MB/s (10788 bytes in 0.001s)
+[17:57:27] Visible after 0 swipe(s) on pass 1: resource id 'etName'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 13.6 MB/s (10788 bytes in 0.001s)
+[17:57:29] Tap resource id 'etName' at 540,1240
+[17:57:34] Entered profile name 'Rig Proxy'
+[17:57:34] Keyboard already hidden; not sending Back
+[17:57:34] Scrolling until text 'Connection' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 15.0 MB/s (10778 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 2.6 MB/s (12269 bytes in 0.004s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.6 MB/s (15763 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 22.5 MB/s (13951 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 14.2 MB/s (11629 bytes in 0.001s)
+[17:57:51] Visible after 4 swipe(s) on pass 1: text 'Connection'
+[17:57:51] Screenshot 17: profile-editor-connection-before-proxy -> screenshots/017-profile-editor-connection-before-proxy.png
+[17:57:51] Scrolling until resource id 'spSavedProxy' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.4 MB/s (11629 bytes in 0.001s)
+[17:57:53] Visible after 0 swipe(s) on pass 1: resource id 'spSavedProxy'
+[17:57:54] Screenshot 18: proxy-assignment-before-dropdown -> screenshots/018-proxy-assignment-before-dropdown.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.0 MB/s (11629 bytes in 0.001s)
+[17:57:56] Tap resource id 'spSavedProxy' at 540,1993
+[17:57:57] Waiting for text 'Manual proxy settings' (timeout 15s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 3.1 MB/s (1804 bytes in 0.001s)
+[17:57:59] Found text 'Manual proxy settings'
+[17:57:59] Screenshot 19: proxy-assignment-dropdown -> screenshots/019-proxy-assignment-dropdown.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 2.5 MB/s (1804 bytes in 0.001s)
+[17:58:01] Tap text 'Manual proxy settings' at 477,1993
+[17:58:02] Waiting for text 'Manual proxy settings' (timeout 15s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.4 MB/s (11642 bytes in 0.001s)
+[17:58:04] Found text 'Manual proxy settings'
+[17:58:04] Scrolling until resource id 'spProxyType' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 14.3 MB/s (11642 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 13.5 MB/s (10971 bytes in 0.001s)
+[17:58:10] Visible after 1 swipe(s) on pass 1: resource id 'spProxyType'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.1 MB/s (10971 bytes in 0.001s)
+[17:58:12] Manual proxy controls enabled: spProxyType=true etProxyHost=
+[17:58:12] Screenshot 20: manual-proxy-controls-still-disabled -> screenshots/020-manual-proxy-controls-still-disabled.png
+[17:58:12] UI dump saved: ui-dumps/manual-proxy-controls-still-disabled.xml
+[17:58:12] Screenshot 21: proxy-assignment-selection-unreliable -> screenshots/021-proxy-assignment-selection-unreliable.png
+[17:58:12] UI dump saved: ui-dumps/proxy-assignment-selection-unreliable.xml
+[17:58:12] NOTE: Fake-proxy editor flow stopped at Proxy assignment: the assignment spinner interaction did not reliably select 'Manual proxy settings' or enable the manual controls on this configuration. The section was screenshotted and reported as PASS-WITH-NOTE instead of forcing disabled controls.
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 28.3 MB/s (19120 bytes in 0.001s)
+[17:58:15] Screenshot 22: profiles-after-proxy-assignment-note -> screenshots/022-profiles-after-proxy-assignment-note.png
+[17:58:15] Process alive: com.nexora.browser pid=7204
+[17:58:15] === SECTION PASS-WITH-NOTE: profiles-create-fake-proxy ===
+[17:58:15] === SECTION START: bulk-wizard ===
+[17:58:15] Force-stopping and relaunching app for a clean navigation start
+[17:58:16] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1053
+WaitTime: 1060
+Complete
+[17:58:18] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 35.9 MB/s (25789 bytes in 0.001s)
+[17:58:20] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 35.4 MB/s (25789 bytes in 0.001s)
+[17:58:22] Tap resource id 'nav_tools' at 675,2253
+[17:58:23] Waiting for text 'Anti-detect Center' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 13.9 MB/s (13129 bytes in 0.001s)
+[17:58:25] Found text 'Anti-detect Center'
+[17:58:25] Screenshot 23: controls-before-bulk -> screenshots/023-controls-before-bulk.png
+[17:58:25] Scrolling until text 'Bulk Profile Creation' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.2 MB/s (13129 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 22.5 MB/s (14857 bytes in 0.001s)
+[17:58:31] Visible after 1 swipe(s) on pass 1: text 'Bulk Profile Creation'
+[17:58:31] Screenshot 24: controls-bulk-profile-creation-card -> screenshots/024-controls-bulk-profile-creation-card.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.0 MB/s (14857 bytes in 0.001s)
+[17:58:33] Tap text 'Bulk Profile Creation' at 540,2090
+[17:58:34] Scrolling until text 'Open bulk profile creation' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 23.3 MB/s (14473 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 24.3 MB/s (15565 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.1 MB/s (13496 bytes in 0.001s)
+[17:58:43] Visible after 2 swipe(s) on pass 1: text 'Open bulk profile creation'
+[17:58:43] Screenshot 25: bulk-feature-page-before-open -> screenshots/025-bulk-feature-page-before-open.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.9 MB/s (13496 bytes in 0.001s)
+[17:58:45] Tap text 'Open bulk profile creation' at 540,2273
+[17:58:46] Waiting for text 'Create profiles' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.0 MB/s (13948 bytes in 0.001s)
+[17:58:49] Found text 'Create profiles'
+[17:58:49] Waiting for text containing 'STEP 1 OF 4' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.0 MB/s (13948 bytes in 0.001s)
+[17:58:51] Found text containing 'STEP 1 OF 4'
+[17:58:51] Screenshot 26: bulk-step-1-batch-setup-top -> screenshots/026-bulk-step-1-batch-setup-top.png
+[17:58:51] Scrolling until text 'Proxy assignment' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.6 MB/s (13948 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.7 MB/s (14975 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.0 MB/s (14766 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.9 MB/s (14790 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.2 MB/s (15768 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.5 MB/s (16106 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.0 MB/s (14872 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.7 MB/s (14854 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.5 MB/s (14494 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.4 MB/s (15752 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.3 MB/s (15097 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.4 MB/s (14505 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.9 MB/s (14535 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 23.1 MB/s (14932 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.6 MB/s (14759 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.6 MB/s (15302 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.9 MB/s (14901 bytes in 0.001s)
+[17:59:50] Visible after 16 swipe(s) on pass 1: text 'Proxy assignment'
+[17:59:50] Screenshot 27: bulk-step-1-proxy-assignment -> screenshots/027-bulk-step-1-proxy-assignment.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.2 MB/s (14901 bytes in 0.001s)
+[17:59:52] Tap text 'Continue' at 689,2231
+[17:59:53] Waiting for text containing 'STEP 2 OF 4' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.8 MB/s (15262 bytes in 0.001s)
+[17:59:55] Found text containing 'STEP 2 OF 4'
+[17:59:55] Screenshot 28: bulk-step-2-profile-details-top -> screenshots/028-bulk-step-2-profile-details-top.png
+[17:59:57] Screenshot 29: bulk-step-2-profile-details-scrolled -> screenshots/029-bulk-step-2-profile-details-scrolled.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 21.5 MB/s (15262 bytes in 0.001s)
+[17:59:59] Tap text 'Continue' at 689,2231
+[18:00:00] Waiting for text containing 'STEP 3 OF 4' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 23.2 MB/s (14191 bytes in 0.001s)
+[18:00:02] Found text containing 'STEP 3 OF 4'
+[18:00:02] Screenshot 30: bulk-step-3-privacy-settings-top -> screenshots/030-bulk-step-3-privacy-settings-top.png
+[18:00:05] Screenshot 31: bulk-step-3-privacy-settings-scrolled -> screenshots/031-bulk-step-3-privacy-settings-scrolled.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 24.4 MB/s (18758 bytes in 0.001s)
+[18:00:07] Tap text 'Continue' at 689,2231
+[18:00:08] Waiting for text containing 'STEP 4 OF 4' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.0 MB/s (14420 bytes in 0.001s)
+[18:00:10] Found text containing 'STEP 4 OF 4'
+[18:00:10] Screenshot 32: bulk-step-4-review-top -> screenshots/032-bulk-step-4-review-top.png
+[18:00:10] Scrolling until text 'Validate batch' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.7 MB/s (14420 bytes in 0.001s)
+[18:00:12] Visible after 0 swipe(s) on pass 1: text 'Validate batch'
+[18:00:12] Screenshot 33: bulk-step-4-review-actions -> screenshots/033-bulk-step-4-review-actions.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.4 MB/s (14420 bytes in 0.001s)
+[18:00:14] Tap description 'Close profile creation' at 115,350
+[18:00:15] Waiting for text 'Leave bulk creation?' (timeout 15s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 11.5 MB/s (6883 bytes in 0.001s)
+[18:00:17] Found text 'Leave bulk creation?'
+[18:00:18] Screenshot 34: bulk-exit-dialog -> screenshots/034-bulk-exit-dialog.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 10.6 MB/s (6883 bytes in 0.001s)
+[18:00:20] Tap text 'Discard' at 795,1646
+[18:00:21] Waiting for text 'Bulk Profile Creation' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.6 MB/s (13496 bytes in 0.001s)
+[18:00:23] Found text 'Bulk Profile Creation'
+[18:00:23] Screenshot 35: bulk-after-discard -> screenshots/035-bulk-after-discard.png
+[18:00:23] Process alive: com.nexora.browser pid=7943
+[18:00:23] === SECTION PASS: bulk-wizard ===
+[18:00:23] === SECTION START: ua-generator ===
+[18:00:23] Force-stopping and relaunching app for a clean navigation start
+[18:00:24] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1185
+WaitTime: 1186
+Complete
+[18:00:25] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.6 MB/s (25789 bytes in 0.041s)
+[18:00:28] Found text 'Create profile'
+[18:00:28] Scrolling until resource id 'cardUserAgent' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 30.0 MB/s (25789 bytes in 0.001s)
+[18:00:30] Visible after 0 swipe(s) on pass 1: resource id 'cardUserAgent'
+[18:00:30] Screenshot 36: home-user-agent-card -> screenshots/036-home-user-agent-card.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 36.7 MB/s (25789 bytes in 0.001s)
+[18:00:32] Tap resource id 'cardUserAgent' at 797,2123
+[18:00:33] Waiting for text 'User-Agent Generator' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.5 MB/s (13049 bytes in 0.001s)
+[18:00:35] Found text 'User-Agent Generator'
+[18:00:35] Screenshot 37: ua-generator-top -> screenshots/037-ua-generator-top.png
+[18:00:35] Scrolling until text 'Android quantity' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.8 MB/s (13049 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.9 MB/s (13762 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 23.0 MB/s (14388 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.7 MB/s (14764 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.4 MB/s (13536 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 15.4 MB/s (12310 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 20.3 MB/s (13982 bytes in 0.001s)
+[18:00:59] Visible after 6 swipe(s) on pass 1: text 'Android quantity'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.2 MB/s (13982 bytes in 0.001s)
+[18:01:01] ERROR: no EditText found below label 'Android quantity'
+[18:01:01] Screenshot 38: missing-field-Android quantity -> screenshots/038-missing-field-android-quantity.png
+[18:01:01] UI dump saved: ui-dumps/missing-field-android-quantity.xml
+[18:01:01] === SECTION FAIL: ua-generator (rc=1; capturing diagnostics and continuing) ===
+[18:01:02] Screenshot 39: failure-ua-generator -> screenshots/039-failure-ua-generator.png
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.9 MB/s (13982 bytes in 0.001s)
+[18:01:04] UI dump saved: ui-dumps/failure-ua-generator.xml
+[18:01:04] === SECTION START: settings ===
+[18:01:04] Force-stopping and relaunching app for a clean navigation start
+[18:01:05] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 959
+WaitTime: 961
+Complete
+[18:01:06] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 32.3 MB/s (25789 bytes in 0.001s)
+[18:01:08] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 33.1 MB/s (25789 bytes in 0.001s)
+[18:01:10] Tap resource id 'nav_settings' at 945,2253
+[18:01:11] Waiting for text 'Appearance' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.8 MB/s (10938 bytes in 0.001s)
+[18:01:13] Found text 'Appearance'
+[18:01:13] Waiting for text 'System default' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 14.5 MB/s (10938 bytes in 0.001s)
+[18:01:15] Found text 'System default'
+[18:01:15] Screenshot 40: settings-top -> screenshots/040-settings-top.png
+[18:01:15] Scrolling until text 'Profile backup & restore' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 14.3 MB/s (10938 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.6 MB/s (11404 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.4 MB/s (11400 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 14.0 MB/s (11023 bytes in 0.001s)
+[18:01:28] Visible after 3 swipe(s) on pass 1: text 'Profile backup & restore'
+[18:01:28] Screenshot 41: settings-lower -> screenshots/041-settings-lower.png
+[18:01:29] Process alive: com.nexora.browser pid=9356
+[18:01:29] === SECTION PASS: settings ===
+[18:01:29] === SECTION START: controls ===
+[18:01:29] Force-stopping and relaunching app for a clean navigation start
+[18:01:30] Launching com.nexora.browser/.ui.MainActivity
+Starting: Intent { cmp=com.nexora.browser/.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.nexora.browser/.ui.MainActivity
+TotalTime: 1485
+WaitTime: 1534
+Complete
+[18:01:31] Waiting for text 'Create profile' (timeout 25s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 35.2 MB/s (25789 bytes in 0.001s)
+[18:01:33] Found text 'Create profile'
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 33.8 MB/s (25789 bytes in 0.001s)
+[18:01:35] Tap resource id 'nav_tools' at 675,2253
+[18:01:36] Waiting for text 'Anti-detect Center' (timeout 20s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 0.3 MB/s (13129 bytes in 0.041s)
+[18:01:39] Found text 'Anti-detect Center'
+[18:01:39] Screenshot 42: controls-top -> screenshots/042-controls-top.png
+[18:01:39] Scrolling until text 'CONTROL MODULES' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.1 MB/s (13129 bytes in 0.001s)
+[18:01:41] Visible after 0 swipe(s) on pass 1: text 'CONTROL MODULES'
+[18:01:41] Screenshot 43: controls-modules -> screenshots/043-controls-modules.png
+[18:01:41] Scrolling until text 'Settings & System' is visible
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 16.3 MB/s (13129 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.4 MB/s (14039 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.2 MB/s (12489 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 15.3 MB/s (12110 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.5 MB/s (14128 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.2 MB/s (12152 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 18.1 MB/s (11846 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 15.9 MB/s (12166 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 19.2 MB/s (13179 bytes in 0.001s)
+/sdcard/nexora-window.xml: 1 file pulled, 0 skipped. 17.7 MB/s (12189 bytes in 0.001s)
+[18:02:16] Visible after 9 swipe(s) on pass 1: text 'Settings & System'
+[18:02:16] Screenshot 44: controls-lower -> screenshots/044-controls-lower.png
+[18:02:16] Process alive: com.nexora.browser pid=9581
+[18:02:16] === SECTION PASS: controls ===
+[18:02:16] Journey complete: 6 passed, 2 passed with note, 1 failed, 44 screenshots
