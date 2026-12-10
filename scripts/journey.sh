@@ -241,36 +241,59 @@ swipe_down() {
   sleep 1
 }
 
+swipe_up_small() {
+  # Shorter step than swipe_up: a half-screen swipe can jump a heading
+  # past the viewport between dumps (run-2 modern-dark flake on the
+  # editor "Connection" heading, which passed in three other configs).
+  local x=$((DISPLAY_WIDTH / 2))
+  local y1=$((DISPLAY_HEIGHT * 65 / 100))
+  local y2=$((DISPLAY_HEIGHT * 38 / 100))
+  adb shell input swipe "$x" "$y1" "$x" "$y2" 350 >/dev/null
+  sleep 1
+}
+
 scroll_until_selector() {
   local by="$1"
   local value="$2"
   local label="${3:-$value}"
-  local max_swipes="${4:-12}"
+  local max_swipes="${4:-20}"
   local previous_hash=""
   local current_hash=""
   local unchanged=0
-  local i
+  local i pass
 
   log "Scrolling until $label is visible"
-  for ((i = 0; i <= max_swipes; i++)); do
-    if selector_exists "$by" "$value"; then
-      log "Visible after $i swipe(s): $label"
-      return 0
-    fi
-
-    current_hash="$(sha256sum "$CURRENT_XML" 2>/dev/null | awk '{print $1}')"
-    if [[ -n "$current_hash" && "$current_hash" == "$previous_hash" ]]; then
-      unchanged=$((unchanged + 1))
-      if (( unchanged >= 2 )); then
-        break
+  # Two passes: if the first pass reaches the bottom without a match
+  # (overshoot, fling variance), return to the top and search again
+  # with the same small steps before giving up.
+  for pass in 1 2; do
+    previous_hash=""
+    unchanged=0
+    for ((i = 0; i <= max_swipes; i++)); do
+      if selector_exists "$by" "$value"; then
+        log "Visible after $i swipe(s) on pass $pass: $label"
+        return 0
       fi
-    else
-      unchanged=0
-    fi
-    previous_hash="$current_hash"
 
-    if (( i < max_swipes )); then
-      swipe_up
+      current_hash="$(sha256sum "$CURRENT_XML" 2>/dev/null | awk '{print $1}')"
+      if [[ -n "$current_hash" && "$current_hash" == "$previous_hash" ]]; then
+        unchanged=$((unchanged + 1))
+        if (( unchanged >= 2 )); then
+          break
+        fi
+      else
+        unchanged=0
+      fi
+      previous_hash="$current_hash"
+
+      if (( i < max_swipes )); then
+        swipe_up_small
+      fi
+    done
+
+    if (( pass == 1 )); then
+      log "Not found on pass 1; returning to top and retrying: $label"
+      swipe_down; swipe_down; swipe_down; swipe_down
     fi
   done
 
@@ -281,11 +304,11 @@ scroll_until_selector() {
 }
 
 scroll_until_text() {
-  scroll_until_selector text "$1" "text '$1'" "${2:-12}"
+  scroll_until_selector text "$1" "text '$1'" "${2:-20}"
 }
 
 scroll_until_id() {
-  scroll_until_selector id "$1" "resource id '$1'" "${2:-12}"
+  scroll_until_selector id "$1" "resource id '$1'" "${2:-20}"
 }
 
 keyboard_is_shown() {
@@ -933,10 +956,21 @@ section_ua_generator() {
   screenshot "ua-generator-before-generate" || return 1
   tap_text "Generate User-Agents" || return 1
 
-  wait_for_text "Copy all User-Agents" 30 || return 1
+  # Generation appends result cards and action buttons below the fold;
+  # run 2 proved generation works but timed out waiting in place for
+  # "Copy all User-Agents". Confirm results rendered, then scroll-search
+  # for the actions.
+  wait_for_text_contains "4 records" 30 || return 1
   screenshot "ua-generator-results-top" || return 1
-  scroll_until_text "View all records" 8 || return 1
+  scroll_until_text "Copy all User-Agents" || return 1
   screenshot "ua-generator-results-actions" || return 1
+  scroll_until_text "View all records" || return 1
+  screenshot "ua-generator-view-all-button" || return 1
+  tap_text "View all records" || return 1
+  sleep 2
+  screenshot "ua-generator-all-records" || return 1
+  adb shell input keyevent 4 >/dev/null 2>&1 || true
+  sleep 1
 }
 
 section_settings() {
