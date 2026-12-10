@@ -1,0 +1,50 @@
+config=rtl-arabic
+requested_api_level=33
+requested_display=1080x2400@420
+requested_theme=dark
+requested_font_scale=1.0
+requested_locale=ar-EG
+apk_path=/home/runner/work/nexora-screenshot-rig/nexora-screenshot-rig/app/nexora.apk
+
+[getprop]
+33
+13
+sdk_gphone64_x86_64
+Google
+google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys
+
+
+[display]
+Physical size: 1080x2400
+Physical density: 420
+
+[theme/font/locale]
+Night mode: yes
+1.0
+Unknown command: get-device-locale
+Locales for com.nexora.browser for user 0 are [ar-EG]
+
+[package]
+    versionCode=34 minSdk=26 targetSdk=34
+    versionName=0.4.0-alpha30
+    lastUpdateTime=2026-12-10 17:21:39
+      firstInstallTime=2026-12-10 17:21:39
+
+[webview]
+Current WebView Update Service state
+  Multiprocess enabled: true
+  Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+  Minimum targetSdkVersion: 33
+  Minimum WebView version code: 541412337
+  Number of relros started: 1
+  Number of relros finished: 1
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+  WebView packages:
+    Valid package com.google.android.webview (versionName: 109.0.5414.123, versionCode: 541412337, targetSdkVersion: 33) is  installed/enabled for all users
+    com.google.android.webview.beta is NOT installed.
+    com.google.android.webview.dev is NOT installed.
+    com.google.android.webview.canary is NOT installed.
+    com.google.android.webview.debug is NOT installed.
+    com.android.webview is NOT installed.
