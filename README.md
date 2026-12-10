@@ -29,25 +29,37 @@ Each selected configuration runs the same journey:
 
 1. Install the APK and launch NEXORA.
 2. Home screen, top and scrolled.
-3. Profiles empty state.
-4. Create a synthetic direct profile named `Rig Profile`.
-5. Create a second synthetic profile named `Rig Proxy`.
-6. In the editor's Connection section, select SOCKS5 and enter a clearly fake,
+3. Profiles empty state, then seed two synthetic profiles from
+   `scripts/seed/profiles.json` (one direct, one manual fake-proxy with blank
+   credentials) and screenshot the populated Profiles page and Proxied
+   filter. Seeded profiles are never launched into browsing.
+4. Try to create a synthetic direct profile named `Rig Profile`. On
+   `google_apis` emulator images the bundled WebView lacks `MULTI_PROFILE`
+   isolated profile storage, so profile creation cannot complete there;
+   NEXORA correctly fail-closes with “WebView update required”. The rig
+   screenshots that dialog, taps OK, and marks the section
+   **PASS-WITH-NOTE (blocked-by-emulator)**.
+5. Open a second synthetic profile editor named `Rig Proxy`. In the
+   Connection section, first set **Proxy assignment** to
+   **Manual proxy settings** (new profiles start at No Proxy, which disables
+   the manual controls), then select SOCKS5 and enter a clearly fake,
    non-routable proxy:
    - Host: `10.255.255.1`
    - Port: `1080`
    - Username: `rig-fake-user`
    - Password: `rig-fake-pass`
-7. Wait, with a bounded timeout, for the automatic proxy check to report
+6. Wait, with a bounded timeout, for the automatic proxy check to report
    `Dead / unreachable`. That is the expected result for the fake proxy.
-8. Reach the bulk-create wizard the way a user does:
+   The journey then backs out without saving.
+7. Reach the bulk-create wizard the way a user does:
    **Controls → Bulk Profile Creation → Open bulk profile creation**.
-9. Screenshot all four bulk-wizard steps. The journey does **not** create the
+8. Screenshot all four bulk-wizard steps. The journey does **not** create the
    batch; it closes the wizard and discards the draft.
-10. Open the User-Agent Generator, generate 3 Android + 1 iOS records, and
-    screenshot the results.
-11. Screenshot Settings.
-12. Screenshot Controls / Anti-detect Center, including lower modules.
+9. Open the User-Agent Generator, generate 3 Android + 1 iOS records, and
+   screenshot the results. The keyboard is dismissed with Back after every
+   text entry before scrolling/searching.
+10. Screenshot Settings.
+11. Screenshot Controls / Anti-detect Center, including lower modules.
 
 Every important action has before/after screenshots where that helps judging.
 If a wait times out, the rig saves a screenshot, the UIAutomator XML dump, and
@@ -181,8 +193,14 @@ than silently pre-granting everything.
 - The journey is scripted, not exploratory. It catches regressions on known
   screens; it does not invent new user behaviour.
 - WebView version is tied to the emulator API level and Google APIs image.
-  Profile creation depends on WebView `MULTI_PROFILE` support, which is why
-  the matrix starts at API 33. The first real run is the proof for each image.
+  Run 1 proved the API 34 `google_apis` image ships WebView
+  113.0.5672.136 without `MULTI_PROFILE`, so UI profile creation cannot
+  complete on these emulator images. That expected block is
+  PASS-WITH-NOTE; populated cards come from the synthetic seed fixture.
+- The supplied APK is not debuggable, so `adb run-as` is expected to be
+  denied for seeding. The journey tries `run-as` first, then `adb root`
+  only on the disposable `google_apis` emulator, and reports
+  PASS-WITH-NOTE if neither route is available.
 - IP-based timezone/language will resolve to the GitHub runner's country.
   That is expected and is not, by itself, an app bug.
 - The fake proxy must report dead/unreachable. A live result would mean the
@@ -197,6 +215,8 @@ than silently pre-granting everything.
 .github/workflows/screenshot-rig.yml  Workflow, matrix, APK validation, artifacts
 scripts/journey.sh                    ADB/UIAutomator journey and diagnostics
 scripts/ui_query.py                   UIAutomator XML selector helper
+scripts/seed/profiles.json            Synthetic direct + fake-proxy profile fixture
+scripts/seed/README.md                Seed format and access-route notes
 app/README.md                         APK placeholder and pilot binary details
 app/nexora.apk                        Uploaded separately; default APK under test
 ```
